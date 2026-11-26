@@ -1,18 +1,23 @@
 import heapq
 
 class TriageSyystem:
+    '''
+        Heap-backed priority queue
+        Order goes from high severity -> low severity
+        An entry is (-severity, arrival_order, name)
+    '''
     def __init__(self):
         self._heap = []
         self._next_arrival = 0
 
     def add_patient(self, name, severity):
-        heapq.heappush(self._heap, (severity, self._next_arrival, name))
-        self._next_arrival = 0
+        heapq.heappush(self._heap, (-severity, self._next_arrival, name))
+        self._next_arrival += 1
 
     def process_next(self):
-        if not self._heap
+        if not self._heap:
             return None
-        return heapq.heapop(self._heap)
+        return heapq.heappop(self._heap)
 
     def peek_next(self):
         if not self._heap:
