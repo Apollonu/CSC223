@@ -3,7 +3,8 @@ from triage_system import TriageSystem
 
 class TestTriageSystem(unittest.TestCase):
     '''
-
+        Unit Tests for severity order, ties, peek, empty queue, invalid input,
+        size (if empty or clear additionally), and arrivals
     '''
     def setUp(self):
         self.queue = TriageSystem()
@@ -23,7 +24,7 @@ class TestTriageSystem(unittest.TestCase):
     def test_peek_remove(self):
         self.queue.add_patient("Chance", 4)
         before = self.queue.size()
-        self.assertEqual(self.queue.process_next(), ("Chance", 4))
+        self.assertEqual(self.queue.peek_next(), ("Chance", 4))
         self.assertEqual(self.queue.size(), before)
 
     def test_empty_queue(self):
@@ -35,7 +36,7 @@ class TestTriageSystem(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.queue.add_patient("", 4)
         with self.assertRaises(ValueError):
-            self.queue.add_patient("Maphaahl")
+            self.queue.add_patient("Maphaahl", 9)
         self.assertEqual(self.queue.size(), 1)
         self.assertEqual(self.queue.peek_next(), ("Dina", 3))
 
@@ -46,7 +47,10 @@ class TestTriageSystem(unittest.TestCase):
         self.assertFalse(self.queue.is_empty())
         self.assertEqual(self.queue.size(), 2)
         self.queue.process_next()
-        self.assertEqual(self.queue.is_empty())
+        self.assertFalse(self.queue.is_empty())
+        self.assertEqual(self.queue.size(), 1)
+        self.queue.clear()
+        self.assertTrue(self.queue.is_empty())
         self.assertEqual(self.queue.size(), 0)
 
     def test_arrivals(self):
