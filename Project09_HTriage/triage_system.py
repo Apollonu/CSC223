@@ -11,6 +11,11 @@ class TriageSyystem:
         self._next_arrival = 0
 
     def add_patient(self, name, severity):
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("name cannot be an empty string")
+        if not isinstance(severity, int) or isinstance(severity, bool)
+            or severity < 1 or severity > 5:
+                raise ValueError("severity must be an integer between 1-5")
         heapq.heappush(self._heap, (-severity, self._next_arrival, name))
         self._next_arrival += 1
 
