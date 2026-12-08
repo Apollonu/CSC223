@@ -84,4 +84,3 @@ class Schedule:
 
     def __len__(self):
         return len(self._sections)
-
